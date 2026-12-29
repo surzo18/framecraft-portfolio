@@ -1,5 +1,7 @@
 # Framecraft · Bilingual film portfolio
 
+<p><img src="./docs/stack/astro.svg" alt="Astro" height="32"> <img src="./docs/stack/typescript.svg" alt="TypeScript" height="32"> <img src="./docs/stack/tailwindcss.svg" alt="Tailwind CSS" height="32"> <img src="./docs/stack/vite.svg" alt="Vite" height="32"></p>
+
 A static, bilingual portfolio for a video editor. Browse six projects, filter by format and switch between Slovak and English. Built with Astro, TypeScript, Tailwind CSS and a content model for Decap CMS.
 
 **[English demo](https://surzo18.github.io/framecraft-portfolio/en/)** · [Slovenská ukážka](https://surzo18.github.io/framecraft-portfolio/) · [Mobile screenshot](screenshots/mobile.jpg)
