@@ -1,0 +1,17 @@
+---
+/*
+  Domovská stránka — slovenská verzia (predvolená, bez prefixu).
+*/
+import Base from '../layouts/Base.astro';
+import Sections from '../components/Sections.astro';
+import { site } from '../data/site';
+
+const lang = 'sk';
+const title = `${site.name} — ${site.role.sk}`;
+const description =
+  'Profesionálny videostrihač, kameraman a editor. Reklamy, hudobné videá, dokument aj svadby — od konceptu cez nakrúcanie po finálny grading.';
+---
+
+<Base lang={lang} title={title} description={description}>
+  <Sections lang={lang} />
+</Base>

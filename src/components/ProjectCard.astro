@@ -1,0 +1,75 @@
+---
+/*
+  Karta projektu — náhľad v portfóliovej mriežke.
+  Po kliknutí otvorí detailovú stránku (case study) s videom.
+*/
+import { categoryLabels } from '../content.config';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { projectUrl } from '../lib/slug';
+import Thumb from './Thumb.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const { data } = project;
+const t = useTranslations(lang);
+
+const category = categoryLabels[data.category][lang];
+const href = projectUrl(project.id, lang);
+---
+
+<a
+  href={href}
+  data-category={data.category}
+  class="project-card group relative block overflow-hidden rounded-lg border border-border bg-surface text-left"
+>
+  <!-- Náhľad -->
+  <div class="relative aspect-video overflow-hidden">
+    <Thumb
+      src={data.thumbnail}
+      alt={data.title[lang]}
+      width={1280}
+      height={720}
+      widths={[400, 800, 1280]}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+    />
+
+    <!-- Prekrytie + ikona prehrania -->
+    <div
+      class="absolute inset-0 flex items-center justify-center bg-bg/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+    >
+      <span
+        class="flex h-16 w-16 scale-90 items-center justify-center rounded-full bg-accent text-bg transition-transform duration-300 group-hover:scale-100"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="p-5">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h3 class="font-display text-lg font-medium leading-tight text-text">
+          {data.title[lang]}
+        </h3>
+        <p class="mt-1.5 text-sm text-muted">{data.role[lang]}</p>
+      </div>
+      <div class="shrink-0 text-right">
+        <span class="block text-xs uppercase tracking-wider text-accent">{category}</span>
+        <span class="mt-1 block text-xs text-muted">{data.year}</span>
+      </div>
+    </div>
+    <p class="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">
+      {data.description[lang]}
+    </p>
+  </div>
+
+  <span class="sr-only">{t('work.play')}</span>
+</a>

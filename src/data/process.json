@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "icon": "bulb",
+      "title": {
+        "sk": "Koncept & príprava",
+        "en": "Concept & prep"
+      },
+      "desc": {
+        "sk": "Spoznáme cieľ, cieľovku a posolstvo. Pripravím nápad, moodboard a plán nakrúcania.",
+        "en": "We define the goal, audience and message. I prepare the idea, moodboard and a shoot plan."
+      }
+    },
+    {
+      "icon": "camera",
+      "title": {
+        "sk": "Nakrúcanie",
+        "en": "Production"
+      },
+      "desc": {
+        "sk": "Natáčanie so správnym svetlom, zvukom a kompozíciou — alebo prevezmem tvoje zábery.",
+        "en": "Shooting with the right light, sound and framing — or I take over your footage."
+      }
+    },
+    {
+      "icon": "scissors",
+      "title": {
+        "sk": "Strih",
+        "en": "Editing"
+      },
+      "desc": {
+        "sk": "Vyskladám príbeh, tempo a strihovú linku. Dostaneš náhľad na pripomienky.",
+        "en": "I build the story, pacing and edit. You get a preview for feedback."
+      }
+    },
+    {
+      "icon": "check",
+      "title": {
+        "sk": "Grading & dodanie",
+        "en": "Grading & delivery"
+      },
+      "desc": {
+        "sk": "Farby, zvuk, exporty pre každú platformu. Dodám vo formátoch, ktoré potrebuješ.",
+        "en": "Colour, sound and exports for every platform. Delivered in the formats you need."
+      }
+    }
+  ]
+}

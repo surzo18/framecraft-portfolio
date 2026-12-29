@@ -1,0 +1,66 @@
+---
+/*
+  Súhlasový banner (GDPR/ePrivacy).
+  Video pozadie z Vimea (cookies tretích strán) sa načíta až po prijatí.
+  Voľba sa uloží do localStorage. Plausible je bezcookie — netýka sa ho.
+*/
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const privacyHref = lang === 'sk' ? '/ochrana-osobnych-udajov' : '/en/privacy';
+---
+
+<div
+  id="consent-banner"
+  hidden
+  class="fixed inset-x-4 bottom-4 z-[130] mx-auto max-w-md rounded-xl border border-border bg-surface/95 p-5 shadow-2xl backdrop-blur"
+  role="dialog"
+  aria-label="Súhlas s cookies"
+>
+  <p class="text-sm leading-relaxed text-muted">
+    {t('consent.text')}{' '}
+    <a href={privacyHref} class="text-accent underline-offset-2 hover:underline">
+      {t('consent.more')}
+    </a>
+  </p>
+  <div class="mt-4 flex gap-3">
+    <button
+      data-consent="granted"
+      class="rounded-full bg-accent px-5 py-2 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+    >
+      {t('consent.accept')}
+    </button>
+    <button
+      data-consent="denied"
+      class="rounded-full border border-border px-5 py-2 text-sm text-text transition-colors hover:border-accent"
+    >
+      {t('consent.decline')}
+    </button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'framecraft-consent';
+  const initConsent = () => {
+    const banner = document.getElementById('consent-banner');
+    if (!banner) return;
+    if (!localStorage.getItem(KEY)) banner.hidden = false;
+    banner.querySelectorAll<HTMLElement>('[data-consent]').forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const v = btn.getAttribute('data-consent') || 'denied';
+        try {
+          localStorage.setItem(KEY, v);
+        } catch {}
+        banner.hidden = true;
+        if (v === 'granted') window.dispatchEvent(new Event('framecraft-consent-granted'));
+      });
+    });
+  };
+  document.addEventListener('astro:page-load', initConsent);
+</script>

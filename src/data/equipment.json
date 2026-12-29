@@ -1,0 +1,74 @@
+{
+  "items": [
+    {
+      "icon": "camera",
+      "category": {
+        "sk": "Kamera",
+        "en": "Camera"
+      },
+      "items": [
+        "Sony FX6",
+        "Sony A7S III",
+        "DJI Ronin"
+      ]
+    },
+    {
+      "icon": "lens",
+      "category": {
+        "sk": "Optika",
+        "en": "Lenses"
+      },
+      "items": [
+        "Sigma Art 24–70",
+        "Sony GM 35mm",
+        "Samyang 14mm"
+      ]
+    },
+    {
+      "icon": "mic",
+      "category": {
+        "sk": "Zvuk",
+        "en": "Sound"
+      },
+      "items": [
+        "RØDE Wireless",
+        "Sennheiser MKH 416",
+        "Zoom H6"
+      ]
+    },
+    {
+      "icon": "light",
+      "category": {
+        "sk": "Svetlo",
+        "en": "Lighting"
+      },
+      "items": [
+        "Aputure 600D",
+        "Amaran 200x",
+        "Nanlite PavoTube"
+      ]
+    },
+    {
+      "icon": "drone",
+      "category": {
+        "sk": "Dron",
+        "en": "Drone"
+      },
+      "items": [
+        "DJI Mavic 3 Cine"
+      ]
+    },
+    {
+      "icon": "software",
+      "category": {
+        "sk": "Software",
+        "en": "Software"
+      },
+      "items": [
+        "DaVinci Resolve",
+        "Adobe Premiere Pro",
+        "After Effects"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+---
+/*
+  SEO komponent — všetky meta tagy na jednom mieste.
+  Generuje: title, description, canonical, hreflang (SK/EN),
+  Open Graph, Twitter Card a JSON-LD štruktúrované dáta (Person).
+*/
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Cesta k OG obrázku v /public */
+  image?: string;
+  /** Jazykové alternatívy (SK/EN URL). Predvolene domovská stránka. */
+  alternates?: { sk: string; en: string };
+}
+
+const { lang, title, description, image = '/og.png', alternates } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '');
+const ogImage = new URL(image, Astro.site).href;
+
+// Alternatívne jazykové verzie — pre detail stránky ukazujú na zodpovedajúci preklad
+const altSk = new URL(alternates?.sk ?? '/', Astro.site).href.replace(/\/$/, '');
+const altEn = new URL(alternates?.en ?? '/en', Astro.site).href;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role.en,
+  email: `mailto:${site.email}`,
+  address: site.location,
+  url: Astro.site?.href,
+  sameAs: Object.values(site.socials).filter(Boolean),
+};
+---
+
+<!-- Základné -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- Jazykové alternatívy -->
+<link rel="alternate" hreflang="sk" href={altSk} />
+<link rel="alternate" hreflang="en" href={altEn} />
+<link rel="alternate" hreflang="x-default" href={altSk} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={lang === 'sk' ? 'sk_SK' : 'en_US'} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Štruktúrované dáta -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />

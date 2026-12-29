@@ -1,0 +1,169 @@
+---
+/*
+  Sekcia Kontakt — výzva na spoluprácu.
+  Ak je v site.ts vyplnený `contactFormKey`, zobrazí sa funkčný
+  formulár (cez Web3Forms — bez servera). Inak fallback na e-mail.
+*/
+import { site } from '../data/site';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Formulár sa zobrazí, ak je vyplnený kľúč — a vždy vo vývoji (npm run dev),
+// aby si ho videl. V produkcii bez kľúča sa použije e-mailový fallback.
+// TODO (PRODUKCIA): vyplň `contactFormKey` v src/data/site.ts (z web3forms.com),
+// inak sa na ostro namiesto formulára zobrazí len e-mailový odkaz.
+const hasForm = Boolean(site.contactFormKey) || import.meta.env.DEV;
+const fieldClass =
+  'w-full rounded-lg border border-border bg-bg-soft px-4 py-3 text-text placeholder:text-muted/80 outline-none transition-colors focus:border-accent';
+const labelClass = 'mb-1.5 block text-sm text-muted';
+const privacyHref = lang === 'sk' ? '/ochrana-osobnych-udajov' : '/en/privacy';
+---
+
+<section id="contact" class="scroll-mt-24 border-t border-border py-24 md:py-32">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="eyebrow">{t('contact.eyebrow')}</p>
+      <h2 class="mt-4 text-balance text-4xl font-semibold md:text-6xl">
+        {t('contact.title')}
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-muted">{t('contact.subtitle')}</p>
+    </div>
+
+    {
+      hasForm ? (
+        <form id="contact-form" class="mx-auto mt-12 max-w-xl space-y-4" data-reveal>
+          <input type="hidden" name="access_key" value={site.contactFormKey} />
+          <input type="hidden" name="subject" value={`Nová správa z webu — ${site.name}`} />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="cf-name" class={labelClass}>
+                {t('contact.form.name')} <span class="text-red-400">*</span>
+              </label>
+              <input id="cf-name" type="text" name="name" required class={fieldClass} />
+            </div>
+            <div>
+              <label for="cf-email" class={labelClass}>
+                {t('contact.form.email')} <span class="text-red-400">*</span>
+              </label>
+              <input id="cf-email" type="email" name="email" required class={fieldClass} />
+            </div>
+          </div>
+
+          <div>
+            <label for="cf-msg" class={labelClass}>
+              {t('contact.form.message')} <span class="text-red-400">*</span>
+            </label>
+            <textarea id="cf-msg" name="message" required rows="5" class={fieldClass} />
+          </div>
+
+          <div class="flex flex-col items-center gap-3 pt-2">
+            <button
+              type="submit"
+              data-track="contact_submit"
+              class="rounded-full bg-accent px-8 py-4 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            >
+              {t('contact.form.send')}
+            </button>
+            <p
+              id="form-status"
+              class="text-sm"
+              data-sending={t('contact.form.sending')}
+              data-success={t('contact.form.success')}
+              data-error={t('contact.form.error')}
+            />
+            <p class="text-xs text-muted">{t('contact.trust')}</p>
+            <p class="text-center text-xs text-muted">
+              {t('contact.privacyNote')}{' '}
+              <a href={privacyHref} class="text-accent underline-offset-2 hover:underline">
+                {t('footer.privacy')}
+              </a>
+            </p>
+          </div>
+        </form>
+      ) : (
+        <div class="mt-10 flex flex-col items-center gap-5" data-reveal>
+          <a
+            href={`mailto:${site.email}`}
+            data-track="contact_email"
+            class="rounded-full bg-accent px-8 py-4 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+          >
+            {t('contact.email')}
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            data-track="contact_email"
+            class="link-underline font-display text-xl text-text md:text-2xl"
+          >
+            {site.email}
+          </a>
+          <p class="text-xs text-muted">{t('contact.trust')}</p>
+        </div>
+      )
+    }
+
+    <!-- Doplnkové údaje -->
+    <div class="mt-14 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm text-muted">
+      <a href={`mailto:${site.email}`} data-track="contact_email" class="link-underline hover:text-text">
+        {site.email}
+      </a>
+      {
+        site.phone && (
+          <a
+            href={`tel:${site.phone.replace(/\s/g, '')}`}
+            data-track="contact_phone"
+            class="link-underline hover:text-text"
+          >
+            {site.phone}
+          </a>
+        )
+      }
+      <span>{t('contact.based')} {site.location}</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initForm = () => {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const status = document.getElementById('form-status');
+    if (!form || !status || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      status.className = 'text-sm text-muted';
+      status.textContent = status.dataset.sending ?? '';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (res.ok) {
+          status.className = 'text-sm text-accent';
+          status.textContent = status.dataset.success ?? '';
+          form.reset();
+        } else {
+          throw new Error('bad response');
+        }
+      } catch {
+        status.className = 'text-sm text-red-400';
+        status.textContent = status.dataset.error ?? '';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  };
+
+  document.addEventListener('astro:page-load', initForm);
+</script>

@@ -1,0 +1,44 @@
+---
+/*
+  SEO — LocalBusiness / ProfessionalService štruktúrované dáta.
+  Pomáha pri lokálnych vyhľadávaniach (napr. „videograf Bratislava").
+  Zobrazuje sa len na domovskej stránke.
+*/
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const description =
+  lang === 'sk'
+    ? 'Videostrihač a kameraman v Bratislave. Strih, kamera, grading a reels pre značky, hudobníkov a eventy.'
+    : 'Video editor and cinematographer in Bratislava. Editing, camera, grading and reels for brands, musicians and events.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': new URL('#business', Astro.site).href,
+  name: site.name,
+  description,
+  url: Astro.site?.href,
+  image: new URL('/og.png', Astro.site).href,
+  email: `mailto:${site.email}`,
+  telephone: site.phone || undefined,
+  priceRange: site.priceRange,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.address.locality,
+    addressCountry: site.address.country,
+  },
+  areaServed: [site.address.locality, 'Slovensko'],
+  serviceType: lang === 'sk'
+    ? ['Videostrih', 'Kameraman', 'Reels', 'Farebné korekcie']
+    : ['Video editing', 'Cinematography', 'Reels', 'Colour grading'],
+  sameAs: Object.values(site.socials).filter(Boolean),
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

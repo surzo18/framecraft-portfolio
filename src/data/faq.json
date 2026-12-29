@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "q": {
+        "sk": "Koľko stojí video?",
+        "en": "How much does a video cost?"
+      },
+      "a": {
+        "sk": "Cena závisí od rozsahu — od krátkeho reelu po réžiu na kľúč. Orientačné balíčky nájdeš v sekcii Cenník, presnú ponuku pripravím podľa zadania.",
+        "en": "It depends on scope — from a short reel to turnkey directing. See the Pricing section for indicative packages; I’ll prepare an exact quote to your brief."
+      }
+    },
+    {
+      "q": {
+        "sk": "Aké sú termíny dodania?",
+        "en": "What are the turnaround times?"
+      },
+      "a": {
+        "sk": "Reel zvyčajne do niekoľkých dní, väčší projekt 1–3 týždne podľa zložitosti. Vždy sa dohodneme na termíne vopred.",
+        "en": "A reel usually within a few days; a larger project 1–3 weeks depending on complexity. We always agree on the deadline up front."
+      }
+    },
+    {
+      "q": {
+        "sk": "Ako prebieha spolupráca?",
+        "en": "How does the collaboration work?"
+      },
+      "a": {
+        "sk": "V štyroch krokoch: koncept, nakrúcanie, strih a grading s dodaním. Po strihu dostaneš náhľad na pripomienky pred finálnym exportom.",
+        "en": "In four steps: concept, production, editing and grading with delivery. After the edit you get a preview for feedback before the final export."
+      }
+    },
+    {
+      "q": {
+        "sk": "Môžem dodať vlastné zábery?",
+        "en": "Can I provide my own footage?"
+      },
+      "a": {
+        "sk": "Áno. Často pracujem aj len so strihom a postprodukciou z materiálu, ktorý už máš.",
+        "en": "Yes. I often work on editing and post-production from footage you already have."
+      }
+    },
+    {
+      "q": {
+        "sk": "Koľko kôl úprav je v cene?",
+        "en": "How many revision rounds are included?"
+      },
+      "a": {
+        "sk": "Podľa balíčka 1 až 3 kolá úprav. Ďalšie zmeny vieme dohodnúť individuálne.",
+        "en": "From 1 to 3 rounds depending on the package. Further changes can be arranged individually."
+      }
+    },
+    {
+      "q": {
+        "sk": "Pracuješ aj na diaľku?",
+        "en": "Do you work remotely?"
+      },
+      "a": {
+        "sk": "Áno. Strih a postprodukciu robím pre klientov kdekoľvek — komunikácia a náhľady prebiehajú online.",
+        "en": "Yes. I edit and post-produce for clients anywhere — communication and previews happen online."
+      }
+    }
+  ]
+}

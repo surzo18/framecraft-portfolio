@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "quote": {
+        "sk": "Alex presne pochopil, čo sme chceli povedať. Výsledné video predčilo očakávania a fungovalo skvele na sieťach.",
+        "en": "Alex understood exactly what we wanted to say. The final video exceeded expectations and performed great on social."
+      },
+      "author": "J. K.",
+      "role": {
+        "sk": "Marketing, NORDA",
+        "en": "Marketing, NORDA"
+      }
+    },
+    {
+      "quote": {
+        "sk": "Profesionál od konceptu po dodanie. Reels, ktoré strihol, nám spravili státisíce zhliadnutí.",
+        "en": "A professional from concept to delivery. The reels he edited brought us hundreds of thousands of views."
+      },
+      "author": "P. H.",
+      "role": {
+        "sk": "Zakladateľ, Vertex",
+        "en": "Founder, Vertex"
+      }
+    },
+    {
+      "quote": {
+        "sk": "Spoľahlivý, kreatívny a rýchly. Náš svadobný film sledujeme stále dokola.",
+        "en": "Reliable, creative and fast. We keep rewatching our wedding film."
+      },
+      "author": "S. & T.",
+      "role": {
+        "sk": "Svadobný film",
+        "en": "Wedding film"
+      }
+    }
+  ]
+}

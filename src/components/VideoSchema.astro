@@ -1,0 +1,51 @@
+---
+/*
+  SEO — štruktúrované dáta (JSON-LD) pre videá a reels.
+  Pomáha Googlu rozumieť obsahu a môže priniesť rich results.
+  Pri reels pridáva aj počet zhliadnutí (social proof v schéme).
+*/
+import { getCollection } from 'astro:content';
+import { parseVideoUrl } from '../lib/video';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const abs = (p: string) => new URL(p, Astro.site).href;
+
+const projects = await getCollection('projects');
+const reels = await getCollection('reels');
+
+const videos: Record<string, unknown>[] = [
+  ...projects.map((p) => ({
+    '@type': 'VideoObject',
+    name: p.data.title[lang],
+    description: p.data.description[lang],
+    thumbnailUrl: abs(p.data.thumbnail),
+    uploadDate: `${p.data.year}-01-01`,
+    embedUrl: parseVideoUrl(p.data.videoUrl).embedUrl,
+  })),
+  ...reels.map((r) => ({
+    '@type': 'VideoObject',
+    name: r.data.title[lang],
+    description: r.data.title[lang],
+    thumbnailUrl: abs(r.data.thumbnail),
+    uploadDate: '2025-01-01',
+    embedUrl: parseVideoUrl(r.data.videoUrl).embedUrl,
+    interactionStatistic: {
+      '@type': 'InteractionCounter',
+      interactionType: 'https://schema.org/WatchAction',
+      userInteractionCount: r.data.views,
+    },
+  })),
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': videos,
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,354 @@
+# ──────────────────────────────────────────────────────────────
+# Decap CMS — konfigurácia vizuálneho editora obsahu
+#
+# LOKÁLNA EDITÁCIA (bez Gitu, na tvojom počítači):
+#   1) spusti web:        npm run dev
+#   2) spusti CMS server: npx decap-server
+#   3) otvor:             http://localhost:4321/admin/
+#
+# NASADENIE NA NETLIFY (editácia online):
+#   zapni Netlify Identity + Git Gateway a nastav backend nižšie.
+# ──────────────────────────────────────────────────────────────
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Umožní editáciu lokálne cez `npx decap-server` (vypni v produkcii podľa potreby)
+local_backend: false
+
+# Kam sa ukladajú nahrané náhľady
+media_folder: "public/images/projects"
+public_folder: "/images/projects"
+
+locale: "sk"
+
+collections:
+  - name: "projects"
+    label: "Projekty"
+    label_singular: "Projekt"
+    description: "Práce zobrazené v portfóliu. Video stačí vložiť ako odkaz z Vimea alebo YouTube."
+    folder: "src/content/projects"
+    create: true
+    slug: "{{year}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    summary: "{{fields.title.sk}} ({{year}})"
+    sortable_fields: ["order", "year"]
+    fields:
+      - label: "Názov"
+        name: "title"
+        widget: "object"
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "string" }
+          - { label: "Anglicky", name: "en", widget: "string" }
+      - { label: "Klient / značka", name: "client", widget: "string", required: false }
+      - label: "Tvoja rola"
+        name: "role"
+        widget: "object"
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "string", hint: "napr. Réžia · Kamera · Strih" }
+          - { label: "Anglicky", name: "en", widget: "string", hint: "napr. Director · DP · Editor" }
+      - label: "Kategória"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Reklama", value: "commercial" }
+          - { label: "Hudobné video", value: "music" }
+          - { label: "Dokument", value: "documentary" }
+          - { label: "Svadba", value: "wedding" }
+          - { label: "Sociálne siete", value: "social" }
+      - { label: "Rok", name: "year", widget: "number", value_type: "int", min: 2000, max: 2100, default: 2025 }
+      - label: "Odkaz na video"
+        name: "videoUrl"
+        widget: "string"
+        hint: "Vlož odkaz z Vimea (odporúčané) alebo YouTube. Web rozpozná platformu automaticky."
+      - { label: "Náhľadový obrázok", name: "thumbnail", widget: "image", hint: "Pomer strán 16:9 (napr. 1280×720)." }
+      - label: "Krátky popis"
+        name: "description"
+        widget: "object"
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "text" }
+          - { label: "Anglicky", name: "en", widget: "text" }
+      - { label: "Zvýrazniť ako hlavnú prácu", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Poradie zobrazenia", name: "order", widget: "number", value_type: "int", default: 99, hint: "Nižšie číslo = skôr v poradí." }
+      - label: "Zadanie (detail projektu)"
+        name: "challenge"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "text", required: false }
+          - { label: "Anglicky", name: "en", widget: "text", required: false }
+      - label: "Prístup (detail projektu)"
+        name: "approach"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "text", required: false }
+          - { label: "Anglicky", name: "en", widget: "text", required: false }
+      - label: "Výsledok (detail projektu)"
+        name: "result"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "text", required: false }
+          - { label: "Anglicky", name: "en", widget: "text", required: false }
+      - label: "Merateľné výsledky (čísla na detaile)"
+        name: "metrics"
+        widget: "list"
+        required: false
+        label_singular: "Výsledok"
+        summary: "{{fields.value}}"
+        fields:
+          - { label: "Hodnota", name: "value", widget: "string", hint: "napr. 1,2 mil." }
+          - label: "Popis"
+            name: "label"
+            widget: "object"
+            fields:
+              - { label: "Slovensky", name: "sk", widget: "string" }
+              - { label: "Anglicky", name: "en", widget: "string" }
+
+  - name: "reels"
+    label: "Reels / krátke formáty"
+    label_singular: "Reel"
+    description: "Vertikálne krátke videá so showcase počtu zhliadnutí."
+    folder: "src/content/reels"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+    summary: "{{fields.title.sk}} — {{views}}"
+    sortable_fields: ["order", "views"]
+    fields:
+      - label: "Názov"
+        name: "title"
+        widget: "object"
+        fields:
+          - { label: "Slovensky", name: "sk", widget: "string" }
+          - { label: "Anglicky", name: "en", widget: "string" }
+      - label: "Platforma"
+        name: "platform"
+        widget: "select"
+        options:
+          - { label: "Instagram", value: "instagram" }
+          - { label: "TikTok", value: "tiktok" }
+          - { label: "YouTube Shorts", value: "youtube" }
+      - { label: "Počet zhliadnutí", name: "views", widget: "number", value_type: "int", min: 0, hint: "Zadaj číslo, napr. 2400000. Web ho zobrazí ako 2,4 mil." }
+      - label: "Odkaz na video (vertikálne)"
+        name: "videoUrl"
+        widget: "string"
+        hint: "Vimeo alebo YouTube (Shorts). Web rozpozná platformu automaticky."
+      - { label: "Náhľad 9:16", name: "thumbnail", widget: "image", hint: "Vertikálny pomer 9:16 (napr. 1080×1920)." }
+      - { label: "Poradie zobrazenia", name: "order", widget: "number", value_type: "int", default: 99 }
+
+  # ── Nastavenia a obsah sekcií ──────────────────────────────
+  - name: "content"
+    label: "Obsah a nastavenia"
+    files:
+      - name: "site"
+        label: "Nastavenia webu"
+        file: "src/data/site.json"
+        description: "Doména, meno, kontakt, siete, dostupnosť, showreel, analytika."
+        fields:
+          - { label: "Doména webu", name: "domain", widget: "string", hint: "Celá adresa vrátane https://, napr. https://example.com" }
+          - { label: "Meno", name: "name", widget: "string" }
+          - label: "Profesijný titul"
+            name: "role"
+            widget: "object"
+            fields:
+              - { label: "Slovensky", name: "sk", widget: "string" }
+              - { label: "Anglicky", name: "en", widget: "string" }
+          - { label: "E-mail", name: "email", widget: "string" }
+          - { label: "Telefón", name: "phone", widget: "string", required: false }
+          - { label: "Lokalita", name: "location", widget: "string" }
+          - label: "Dostupnosť (štítok v hero)"
+            name: "availability"
+            widget: "object"
+            fields:
+              - { label: "Zobraziť štítok", name: "enabled", widget: "boolean", default: true }
+              - label: "Text"
+                name: "text"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+          - { label: "Showreel (Vimeo/YouTube)", name: "showreelUrl", widget: "string" }
+          - { label: "Kľúč formulára (Web3Forms)", name: "contactFormKey", widget: "string", required: false }
+          - { label: "WhatsApp číslo", name: "whatsapp", widget: "string", required: false, hint: "Napr. 421XXXXXXXXX (bez + a medzier)." }
+          - { label: "Plausible doména (analytika)", name: "analyticsDomain", widget: "string", required: false }
+          - { label: "Cenová úroveň", name: "priceRange", widget: "string", hint: "€ až €€€€" }
+          - label: "Adresa (lokálne SEO)"
+            name: "address"
+            widget: "object"
+            fields:
+              - { label: "Mesto", name: "locality", widget: "string" }
+              - { label: "Krajina (kód)", name: "country", widget: "string", hint: "napr. SK" }
+          - label: "Sociálne siete"
+            name: "socials"
+            widget: "object"
+            fields:
+              - { label: "Instagram", name: "instagram", widget: "string", required: false }
+              - { label: "Vimeo", name: "vimeo", widget: "string", required: false }
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "LinkedIn", name: "linkedin", widget: "string", required: false }
+
+      - name: "services"
+        label: "Služby"
+        file: "src/data/services.json"
+        fields:
+          - label: "Položky"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Ikona", name: "icon", widget: "select", options: ["scissors", "phone", "camera", "palette", "wave", "sparkles"] }
+              - label: "Názov"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+              - label: "Popis"
+                name: "desc"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "text" }
+                  - { label: "Anglicky", name: "en", widget: "text" }
+
+      - name: "process"
+        label: "Proces (Ako pracujem)"
+        file: "src/data/process.json"
+        fields:
+          - label: "Kroky"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Ikona", name: "icon", widget: "select", options: ["bulb", "camera", "scissors", "check"] }
+              - label: "Názov"
+                name: "title"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+              - label: "Popis"
+                name: "desc"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "text" }
+                  - { label: "Anglicky", name: "en", widget: "text" }
+
+      - name: "pricing"
+        label: "Cenník (balíčky)"
+        file: "src/data/pricing.json"
+        fields:
+          - label: "Balíčky"
+            name: "items"
+            widget: "list"
+            fields:
+              - label: "Názov"
+                name: "name"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+              - { label: "Cena", name: "price", widget: "string", hint: "napr. 690 €" }
+              - { label: "Rozpočet (pre formulár)", name: "budget", widget: "select", options: ["<500", "500-1500", "1500-5000", ">5000"] }
+              - { label: "Zvýrazniť", name: "highlighted", widget: "boolean", default: false }
+              - label: "Krátky popis"
+                name: "desc"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+              - label: "Čo obsahuje"
+                name: "features"
+                widget: "list"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+
+      - name: "testimonials"
+        label: "Referencie"
+        file: "src/data/testimonials.json"
+        fields:
+          - label: "Referencie"
+            name: "items"
+            widget: "list"
+            fields:
+              - label: "Citát"
+                name: "quote"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "text" }
+                  - { label: "Anglicky", name: "en", widget: "text" }
+              - { label: "Autor", name: "author", widget: "string" }
+              - label: "Rola / firma"
+                name: "role"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+
+      - name: "faq"
+        label: "FAQ (časté otázky)"
+        file: "src/data/faq.json"
+        fields:
+          - label: "Otázky"
+            name: "items"
+            widget: "list"
+            fields:
+              - label: "Otázka"
+                name: "q"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+              - label: "Odpoveď"
+                name: "a"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "text" }
+                  - { label: "Anglicky", name: "en", widget: "text" }
+
+      - name: "equipment"
+        label: "Vybavenie / technika"
+        file: "src/data/equipment.json"
+        fields:
+          - label: "Kategórie"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Ikona", name: "icon", widget: "select", options: ["camera", "lens", "mic", "light", "drone", "software"] }
+              - label: "Kategória"
+                name: "category"
+                widget: "object"
+                fields:
+                  - { label: "Slovensky", name: "sk", widget: "string" }
+                  - { label: "Anglicky", name: "en", widget: "string" }
+              - { label: "Položky", name: "items", widget: "list", hint: "Zoznam zariadení (jeden riadok = jedna položka)." }
+
+      - name: "about"
+        label: "O mne (zručnosti, štatistiky, klienti)"
+        file: "src/data/about.json"
+        fields:
+          - label: "Zručnosti"
+            name: "skills"
+            widget: "list"
+            fields:
+              - { label: "Slovensky", name: "sk", widget: "string" }
+              - { label: "Anglicky", name: "en", widget: "string" }
+          - label: "Štatistiky"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Hodnota", name: "value", widget: "string", hint: "napr. 180+" }
+              - { label: "Popis (SK)", name: "sk", widget: "string" }
+              - { label: "Popis (EN)", name: "en", widget: "string" }
+          - label: "Klienti (logá)"
+            name: "clients"
+            widget: "list"
+            fields:
+              - { label: "Názov", name: "name", widget: "string" }
+              - { label: "Logo", name: "logo", widget: "image" }

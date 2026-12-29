@@ -1,0 +1,37 @@
+---
+/*
+  Project detail — English version (/en/work/[slug]).
+*/
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { projectSlug, projectUrl } from '../../../lib/slug';
+import { site } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: projectSlug(project.id) },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const lang = 'en';
+const title = `${project.data.title.en} — ${site.name}`;
+const description = project.data.description.en;
+const alternates = {
+  sk: projectUrl(project.id, 'sk'),
+  en: projectUrl(project.id, 'en'),
+};
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  image={project.data.thumbnail}
+  alternates={alternates}
+>
+  <ProjectDetail project={project} lang={lang} />
+</Base>

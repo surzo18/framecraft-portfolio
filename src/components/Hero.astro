@@ -1,0 +1,190 @@
+---
+/*
+  Hero sekcia — prvý dojem.
+  Veľký nadpis, krátky úvod a dve CTA (pozri práce / prehraj showreel).
+  Showreel sa prehrá v Lightboxe (data-video + data-embed).
+*/
+import { site } from '../data/site';
+import { stats } from '../data/about';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { parseVideoUrl, parseBackgroundUrl } from '../lib/video';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const background = parseBackgroundUrl(site.showreelUrl);
+const showreel = parseVideoUrl(site.showreelUrl, true);
+---
+
+<section class="relative flex min-h-screen items-center overflow-hidden pt-20">
+  <!-- Pozadie: gradient (vidno okamžite) + video, ktoré sa objaví po načítaní -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-bg">
+    <!-- Default kinematický gradient -->
+    <div
+      class="absolute inset-0"
+      style="background:radial-gradient(70% 55% at 50% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent) 0%, transparent 65%)"
+    >
+    </div>
+
+    {
+      background.provider !== 'unknown' && (
+        <iframe
+          class="bg-video-frame hero-video"
+          data-hero-video
+          data-src={background.embedUrl}
+          title="Showreel pozadie"
+          tabindex="-1"
+          aria-hidden="true"
+          allow="autoplay; fullscreen"
+        />
+      )
+    }
+
+    <!-- Prekrytia pre čitateľnosť textu (nad videom) -->
+    <div
+      class="absolute inset-0"
+      style="background:linear-gradient(to top, var(--color-bg) 8%, color-mix(in srgb, var(--color-bg) 35%, transparent) 55%, transparent 80%), radial-gradient(70% 55% at 50% 0%, color-mix(in srgb, var(--color-accent) 8%, transparent) 0%, transparent 65%)"
+    >
+    </div>
+  </div>
+
+  <div class="container-x">
+    {
+      site.availability.enabled && (
+        <div
+          class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-bg-soft/80 px-4 py-1.5 text-sm text-muted backdrop-blur"
+          data-reveal
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+          </span>
+          {site.availability.text[lang]}
+        </div>
+      )
+    }
+
+    <p class="eyebrow" data-reveal>{site.role[lang]}</p>
+
+    <h1
+      class="mt-6 max-w-4xl text-balance text-5xl font-semibold leading-[1.02] sm:text-6xl md:text-7xl lg:text-8xl"
+      data-reveal
+    >
+      {t('hero.tagline')}
+    </h1>
+
+    <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted" data-reveal>
+      {t('hero.intro')}
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+      <a
+        href="#work"
+        class="group inline-flex items-center gap-2.5 rounded-full bg-text px-7 py-3.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+      >
+        {t('hero.cta.work')}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2.5 rounded-full border border-border px-7 py-3.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        {t('nav.contact')}
+      </a>
+
+      <button
+        type="button"
+        data-video
+        data-embed={showreel.embedUrl}
+        class="group ml-1 inline-flex items-center gap-2.5 text-sm text-muted transition-colors hover:text-text"
+      >
+        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-border transition-colors group-hover:border-accent group-hover:text-accent">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+        {t('hero.cta.showreel')}
+      </button>
+    </div>
+
+    <!-- Štatistiky -->
+    <dl class="mt-20 grid max-w-2xl grid-cols-3 gap-8 border-t border-border pt-10" data-reveal>
+      {
+        stats.map((s) => (
+          <div>
+            <dt data-countup class="font-display text-3xl font-semibold text-text md:text-4xl">{s.value}</dt>
+            <dd class="mt-1 text-sm text-muted">{s[lang]}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <!-- Indikátor scrollovania -->
+  <div
+    class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
+    aria-hidden="true"
+  >
+    <span class="text-[0.65rem] uppercase tracking-[0.3em] text-muted">{t('hero.scroll')}</span>
+    <span class="h-10 w-px animate-pulse bg-gradient-to-b from-muted to-transparent"></span>
+  </div>
+</section>
+
+<style>
+  /* Video pozadie sa objaví až po načítaní; dovtedy vidno gradient */
+  .hero-video {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .hero-video.is-visible {
+    opacity: 0.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Video sa načíta až keď je prehliadač voľný a objaví sa až po načítaní
+  // (dovtedy je viditeľný default gradient). Pri redukovanom pohybe sa nenačíta.
+  const initHeroVideo = () => {
+    const f = document.querySelector<HTMLIFrameElement>('iframe[data-hero-video]');
+    if (!f || f.dataset.ready) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // GDPR: tretia strana (Vimeo) sa načíta len so súhlasom
+    let consent: string | null = null;
+    try {
+      consent = localStorage.getItem('framecraft-consent');
+    } catch {}
+    if (consent !== 'granted') {
+      window.addEventListener('framecraft-consent-granted', initHeroVideo, { once: true });
+      return;
+    }
+    f.dataset.ready = '1';
+    const start = () => {
+      const src = f.dataset.src;
+      if (!src) return;
+      f.addEventListener(
+        'load',
+        () => setTimeout(() => f.classList.add('is-visible'), 800),
+        { once: true }
+      );
+      f.src = src;
+    };
+    if ('requestIdleCallback' in window) {
+      (window as Window).requestIdleCallback(start, { timeout: 2500 });
+    } else {
+      setTimeout(start, 1000);
+    }
+  };
+  document.addEventListener('astro:page-load', initHeroVideo);
+</script>

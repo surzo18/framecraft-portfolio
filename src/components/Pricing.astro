@@ -1,0 +1,116 @@
+---
+/*
+  Sekcia Cenník — 3 balíčky s orientačnými cenami.
+  Zvýraznený balíček má akcentný rám a odznak „Najobľúbenejšie".
+*/
+import { packages } from '../data/pricing';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="pricing" class="scroll-mt-24 border-t border-border py-24 md:py-32">
+  <div class="container-x">
+    <div class="max-w-xl" data-reveal>
+      <p class="eyebrow">{t('pricing.eyebrow')}</p>
+      <h2 class="mt-4 text-4xl font-semibold md:text-5xl">{t('pricing.title')}</h2>
+      <p class="mt-4 text-muted">{t('pricing.subtitle')}</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      {
+        packages.map((pkg) => (
+          <div
+            class:list={[
+              'relative flex flex-col rounded-xl border p-8',
+              pkg.highlighted
+                ? 'border-accent bg-bg-soft'
+                : 'border-border bg-bg-soft/40',
+            ]}
+            data-reveal
+          >
+            {pkg.highlighted && (
+              <span class="absolute -top-3 left-8 rounded-full bg-accent px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-bg">
+                {t('pricing.popular')}
+              </span>
+            )}
+
+            <h3 class="font-display text-xl font-medium text-text">{pkg.name[lang]}</h3>
+            <p class="mt-2 text-sm text-muted">{pkg.desc[lang]}</p>
+
+            <p class="mt-6 flex items-baseline gap-2">
+              <span class="text-sm text-muted">{t('pricing.from')}</span>
+              <span class="font-display text-4xl font-semibold text-text">{pkg.price}</span>
+            </p>
+
+            <ul class="mt-6 space-y-3 border-t border-border pt-6">
+              {pkg.features.map((f) => (
+                <li class="flex items-start gap-3 text-sm text-muted">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    class="mt-0.5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  {f[lang]}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href="#contact"
+              data-track={`pricing_${pkg.name.en.toLowerCase()}`}
+              data-prefill-message={
+                lang === 'sk'
+                  ? `Mám záujem o balíček „${pkg.name.sk}". Rád by som prebral detaily projektu a cenovú ponuku.`
+                  : `I'm interested in the "${pkg.name.en}" package. I'd like to discuss the project details and a quote.`
+              }
+              class:list={[
+                'mt-8 rounded-full px-6 py-3 text-center text-sm font-medium transition-transform hover:-translate-y-0.5',
+                pkg.highlighted
+                  ? 'bg-accent text-bg'
+                  : 'border border-border text-text hover:border-accent',
+              ]}
+            >
+              {t('pricing.cta')}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-center text-sm text-muted">{t('pricing.note')}</p>
+  </div>
+</section>
+
+<script>
+  // Po kliknutí na „Mám záujem" predvyplní formulár (správa + rozpočet)
+  const initPrefill = () => {
+    document.querySelectorAll<HTMLElement>('[data-prefill-message]').forEach((el) => {
+      if (el.dataset.prefillBound) return;
+      el.dataset.prefillBound = 'true';
+      el.addEventListener('click', () => {
+        const msg = document.getElementById('cf-msg') as HTMLTextAreaElement | null;
+        if (msg && el.dataset.prefillMessage) msg.value = el.dataset.prefillMessage;
+        // kurzor do predvyplnenej správy
+        if (msg) {
+          setTimeout(() => {
+            msg.focus({ preventScroll: true });
+            msg.setSelectionRange(msg.value.length, msg.value.length);
+          }, 600);
+        }
+      });
+    });
+  };
+  document.addEventListener('astro:page-load', initPrefill);
+</script>

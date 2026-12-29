@@ -1,0 +1,23 @@
+{
+  "skills": [
+    { "sk": "Strih a postprodukcia", "en": "Editing & post-production" },
+    { "sk": "Farebné korekcie (grading)", "en": "Colour grading" },
+    { "sk": "Kamera a réžia", "en": "Cinematography & directing" },
+    { "sk": "Motion grafika", "en": "Motion graphics" },
+    { "sk": "Zvuk a mix", "en": "Sound design & mix" },
+    { "sk": "Dron / letecké zábery", "en": "Drone / aerials" }
+  ],
+  "stats": [
+    { "value": "10+", "sk": "rokov praxe", "en": "years of craft" },
+    { "value": "180+", "sk": "dokončených projektov", "en": "projects delivered" },
+    { "value": "40+", "sk": "spokojných klientov", "en": "happy clients" }
+  ],
+  "clients": [
+    { "name": "NORDA", "logo": "/images/clients/norda.svg" },
+    { "name": "Lumen Studio", "logo": "/images/clients/lumen.svg" },
+    { "name": "Aurora Films", "logo": "/images/clients/aurora.svg" },
+    { "name": "Vertex", "logo": "/images/clients/vertex.svg" },
+    { "name": "Meridian", "logo": "/images/clients/meridian.svg" },
+    { "name": "Hálo Records", "logo": "/images/clients/halo.svg" }
+  ]
+}

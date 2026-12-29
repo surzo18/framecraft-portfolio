@@ -1,0 +1,99 @@
+---
+/*
+  Portfólio — mriežka projektov s filtrovaním podľa kategórie.
+  Projekty sa načítajú z kolekcie a zoradia podľa poľa `order`.
+  Filtrovanie je čisto klientske (prepínanie viditeľnosti kariet).
+*/
+import { getCollection } from 'astro:content';
+import { categoryLabels, type Category } from '../content.config';
+import { useTranslations, type Lang } from '../i18n/ui';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Najprv zvýraznené (featured), potom podľa poľa `order`
+const projects = (await getCollection('projects')).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  return a.data.order - b.data.order;
+});
+
+// Iba kategórie, ktoré sa reálne vyskytujú
+const usedCategories = [
+  ...new Set(projects.map((p) => p.data.category)),
+] as Category[];
+---
+
+<section id="work" class="scroll-mt-24 border-t border-border py-24 md:py-32">
+  <div class="container-x">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal>
+      <div class="max-w-xl">
+        <p class="eyebrow">{t('work.eyebrow')}</p>
+        <h2 class="mt-4 text-4xl font-semibold md:text-5xl">{t('work.title')}</h2>
+        <p class="mt-4 text-muted">{t('work.subtitle')}</p>
+      </div>
+    </div>
+
+    <!-- Filtre -->
+    <div class="mt-12 flex flex-wrap gap-2" data-reveal>
+      <button
+        type="button"
+        data-filter="all"
+        class="filter-btn is-active rounded-full border border-border px-4 py-2 text-sm text-muted transition-colors"
+      >
+        {t('work.all')}
+      </button>
+      {
+        usedCategories.map((cat) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class="filter-btn rounded-full border border-border px-4 py-2 text-sm text-muted transition-colors"
+          >
+            {categoryLabels[cat][lang]}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Mriežka -->
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {projects.map((p) => <ProjectCard project={p} lang={lang} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  const initFilters = () => {
+    const buttons = document.querySelectorAll<HTMLElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initFilters);
+</script>
+
+<style>
+  .filter-btn {
+    cursor: pointer;
+  }
+  .filter-btn.is-active {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text);
+  }
+</style>

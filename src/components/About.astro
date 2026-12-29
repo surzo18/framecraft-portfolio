@@ -1,0 +1,84 @@
+---
+/*
+  Sekcia O mne — bio, zručnosti a klienti.
+  Ukážka je placeholder obrázok (/images/reels/r5.webp).
+*/
+import { skills, clients } from '../data/about';
+import { useTranslations, type Lang } from '../i18n/ui';
+import Thumb from './Thumb.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" class="scroll-mt-24 border-t border-border py-24 md:py-32">
+  <div class="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
+    <!-- Ukážka -->
+    <div class="relative" data-reveal>
+      <div class="aspect-[4/5] overflow-hidden rounded-lg border border-border bg-surface">
+        <Thumb
+          src="/images/reels/r5.webp"
+          alt=""
+          width={800}
+          height={1000}
+          widths={[400, 800]}
+          sizes="(max-width: 1024px) 100vw, 45vw"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="flex flex-col justify-center" data-reveal>
+      <p class="eyebrow">{t('about.eyebrow')}</p>
+      <h2 class="mt-4 text-4xl font-semibold md:text-5xl">{t('about.title')}</h2>
+      <div class="mt-6 space-y-4 text-muted">
+        <p>{t('about.p1')}</p>
+        <p>{t('about.p2')}</p>
+      </div>
+
+      <!-- Zručnosti -->
+      <div class="mt-10">
+        <h3 class="text-sm font-medium uppercase tracking-wider text-text">
+          {t('about.skills.title')}
+        </h3>
+        <ul class="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            skills.map((s) => (
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                {s[lang]}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Klienti — plnošírkový logo-wall -->
+  <div class="container-x mt-20 md:mt-24" data-reveal>
+    <h3 class="text-center text-xs font-medium uppercase tracking-[0.25em] text-muted">
+      {t('about.clients.title')}
+    </h3>
+    <ul class="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+      {
+        clients.map((c) => (
+          <li class="flex items-center justify-center bg-bg-soft px-6 py-8">
+            <img
+              src={c.logo}
+              alt={c.name}
+              loading="lazy"
+              width="140"
+              height="34"
+              class="h-7 w-auto max-w-full opacity-50 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

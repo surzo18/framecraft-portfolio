@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "icon": "scissors",
+      "title": {
+        "sk": "Strih & postprodukcia",
+        "en": "Editing & post-production"
+      },
+      "desc": {
+        "sk": "Príbehový strih, tempo a rytmus, ktorý udrží pozornosť od prvej sekundy.",
+        "en": "Story-driven editing with pacing and rhythm that holds attention from the first second."
+      }
+    },
+    {
+      "icon": "phone",
+      "title": {
+        "sk": "Reels & krátke formáty",
+        "en": "Reels & short-form"
+      },
+      "desc": {
+        "sk": "Vertikálny obsah pre Instagram, TikTok a Shorts — hooky, ktoré zarezonujú a zbierajú videnia.",
+        "en": "Vertical content for Instagram, TikTok and Shorts — hooks that land and rack up views."
+      }
+    },
+    {
+      "icon": "camera",
+      "title": {
+        "sk": "Kamera & réžia",
+        "en": "Cinematography & directing"
+      },
+      "desc": {
+        "sk": "Premyslená kompozícia a svetlo — od konceptu po nakrúcací deň.",
+        "en": "Deliberate composition and light — from concept to the shoot day."
+      }
+    },
+    {
+      "icon": "palette",
+      "title": {
+        "sk": "Farby (grading)",
+        "en": "Colour grading"
+      },
+      "desc": {
+        "sk": "Konzistentný kinematický look, ktorý nesie náladu a emóciu.",
+        "en": "A consistent cinematic look that carries mood and emotion."
+      }
+    },
+    {
+      "icon": "wave",
+      "title": {
+        "sk": "Zvuk & mix",
+        "en": "Sound design & mix"
+      },
+      "desc": {
+        "sk": "Čistý dialóg, hudba a zvukový dizajn, ktoré dotvoria dojem.",
+        "en": "Clean dialogue, music and sound design that complete the experience."
+      }
+    },
+    {
+      "icon": "sparkles",
+      "title": {
+        "sk": "Motion grafika",
+        "en": "Motion graphics"
+      },
+      "desc": {
+        "sk": "Titulky, animované logá a grafika, ktoré sadnú k značke.",
+        "en": "Titles, animated logos and graphics that fit the brand."
+      }
+    }
+  ]
+}

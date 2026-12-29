@@ -1,0 +1,92 @@
+---
+/*
+  Lightbox — modálne okno na prehratie videa.
+  Na stránke je raz. Otvorí ho akýkoľvek prvok s atribútom
+  `data-video` a `data-embed` (URL pre iframe). Zatvára sa cez
+  Esc, kliknutie na pozadie alebo tlačidlo.
+*/
+---
+
+<div
+  id="lightbox"
+  class="invisible fixed inset-0 z-[120] flex items-center justify-center bg-bg/95 px-4 opacity-0 backdrop-blur-md transition-opacity duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Video"
+>
+  <button
+    id="lightbox-close"
+    class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-border text-text transition-colors hover:border-accent hover:text-accent"
+    aria-label="Zavrieť"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+    </svg>
+  </button>
+
+  <div
+    id="lightbox-stage"
+    class="aspect-video w-full max-w-5xl overflow-hidden rounded-lg bg-black shadow-2xl"
+  >
+    <div id="lightbox-frame" class="h-full w-full"></div>
+  </div>
+</div>
+
+<script>
+  const HORIZONTAL = 'aspect-video w-full max-w-5xl overflow-hidden rounded-lg bg-black shadow-2xl';
+  const VERTICAL = 'aspect-[9/16] h-[85vh] max-h-[85vh] overflow-hidden rounded-lg bg-black shadow-2xl';
+
+  // Prvok, na ktorý vrátime fokus po zatvorení (prístupnosť)
+  let lastFocused: HTMLElement | null = null;
+
+  const open = (embed: string, vertical: boolean) => {
+    const lb = document.getElementById('lightbox');
+    const frame = document.getElementById('lightbox-frame');
+    const stage = document.getElementById('lightbox-stage');
+    if (!lb || !frame || !stage) return;
+    lastFocused = document.activeElement as HTMLElement;
+    stage.className = vertical ? VERTICAL : HORIZONTAL;
+    frame.innerHTML = `<iframe src="${embed}" class="h-full w-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`;
+    lb.classList.remove('invisible', 'opacity-0');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightbox-close')?.focus(); // fokus do modálu
+  };
+
+  const close = () => {
+    const lb = document.getElementById('lightbox');
+    const frame = document.getElementById('lightbox-frame');
+    if (!lb || !frame) return;
+    lb.classList.add('invisible', 'opacity-0');
+    frame.innerHTML = ''; // zastaví prehrávanie
+    document.body.style.overflow = '';
+    lastFocused?.focus?.(); // vráť fokus na spúšťač
+    lastFocused = null;
+  };
+
+  // (Znovu)naviazanie po každom načítaní/prechode — prvky sú vymenené
+  const initLightbox = () => {
+    document.querySelectorAll('[data-video]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const data = (el as HTMLElement).dataset;
+        if (data.embed) open(data.embed, data.orientation === 'vertical');
+      });
+    });
+    document.getElementById('lightbox-close')?.addEventListener('click', close);
+    const lb = document.getElementById('lightbox');
+    lb?.addEventListener('click', (e) => {
+      if (e.target === lb) close();
+    });
+  };
+
+  document.addEventListener('astro:page-load', initLightbox);
+
+  // Esc naviaž len raz (document prežíva prechody)
+  const w = window as unknown as { __lbKey?: boolean };
+  if (!w.__lbKey) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+    w.__lbKey = true;
+  }
+</script>

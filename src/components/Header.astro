@@ -1,0 +1,218 @@
+---
+/*
+  Hlavička — fixná navigácia.
+  Priehľadná nad hero sekciou, po scrollovaní stmavne.
+  Obsahuje kotvy na sekcie, prepínač jazyka a mobilné menu.
+*/
+import { site } from '../data/site';
+import { useTranslations, alternateLangPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const homeHref = lang === 'sk' ? '/' : '/en';
+// Kotvy smerujú na domovskú stránku daného jazyka, aby fungovali
+// aj z detailu projektu, 404 či právnych stránok.
+const sectionBase = lang === 'sk' ? '/' : '/en';
+
+const navItems = [
+  { anchor: '#reels', label: t('nav.reels') },
+  { anchor: '#work', label: t('nav.work') },
+  { anchor: '#services', label: t('nav.services') },
+  { anchor: '#pricing', label: t('nav.pricing') },
+  { anchor: '#about', label: t('nav.about') },
+  { anchor: '#contact', label: t('nav.contact') },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-500"
+  data-at-top="true"
+>
+  <div id="scroll-progress"></div>
+  <div class="container-x flex h-20 items-center justify-between">
+    <a
+      data-logo
+      href={homeHref}
+      class="font-display text-lg font-semibold tracking-tight text-text"
+    >
+      {site.name}
+    </a>
+
+    <!-- Desktop navigácia -->
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Hlavná navigácia">
+      {
+        navItems.map((item) =>
+          item.anchor === '#contact' ? (
+            <a
+              data-nav={item.anchor}
+              href={sectionBase + item.anchor}
+              class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-nav-label>{item.label}</span>
+            </a>
+          ) : (
+            <a
+              data-nav={item.anchor}
+              href={sectionBase + item.anchor}
+              data-target={item.anchor}
+              class="nav-link link-underline text-sm text-muted transition-colors hover:text-text"
+            >
+              <span data-nav-label>{item.label}</span>
+            </a>
+          )
+        )
+      }
+      <a
+        data-langswitch
+        href={alternateLangPath(lang)}
+        class="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-accent hover:text-accent"
+        aria-label="Switch language"
+      >
+        {t('lang.switch')}
+      </a>
+    </nav>
+
+    <!-- Mobilný prepínač -->
+    <button
+      id="menu-toggle"
+      class="flex h-10 w-10 items-center justify-center md:hidden"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="relative block h-3 w-6">
+        <span
+          class="absolute left-0 top-0 h-px w-full bg-text transition-transform duration-300"
+          data-bar="top"></span>
+        <span
+          class="absolute bottom-0 left-0 h-px w-full bg-text transition-transform duration-300"
+          data-bar="bottom"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Mobilné menu (celá obrazovka) -->
+  <div
+    id="mobile-menu"
+    class="invisible fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 bg-bg/98 opacity-0 backdrop-blur-sm transition-opacity duration-300 md:hidden"
+  >
+    {
+      navItems.map((item) => (
+        <a
+          data-nav={item.anchor}
+          href={sectionBase + item.anchor}
+          class="font-display text-3xl font-medium text-text"
+          data-mobile-link
+        >
+          <span data-nav-label>{item.label}</span>
+        </a>
+      ))
+    }
+    <a
+      data-langswitch
+      href={alternateLangPath(lang)}
+      class="mt-4 rounded-full border border-border px-5 py-2 text-sm text-muted"
+    >
+      {t('lang.switch')}
+    </a>
+  </div>
+</header>
+
+<script>
+  // Stmavnutie hlavičky po scrollovaní — handler si vždy nájde aktuálny prvok
+  const onScroll = () => {
+    const header = document.getElementById('site-header');
+    if (header) header.dataset.atTop = window.scrollY < 24 ? 'true' : 'false';
+
+    const progress = document.getElementById('scroll-progress');
+    if (progress) {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      progress.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+    }
+  };
+
+  // Inicializácia interaktívnych prvkov (volá sa pri každom načítaní/prechode)
+  const initHeader = () => {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const topBar = document.querySelector('[data-bar="top"]');
+    const bottomBar = document.querySelector('[data-bar="bottom"]');
+
+    const setMenu = (open: boolean) => {
+      if (!menu || !toggle) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('invisible', !open);
+      menu.classList.toggle('opacity-0', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      topBar?.classList.toggle('translate-y-[5px]', open);
+      topBar?.classList.toggle('rotate-45', open);
+      bottomBar?.classList.toggle('-translate-y-[6px]', open);
+      bottomBar?.classList.toggle('-rotate-45', open);
+    };
+
+    toggle?.addEventListener('click', () =>
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true')
+    );
+    document
+      .querySelectorAll('[data-mobile-link]')
+      .forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+    // Zvýraznenie aktívnej sekcie v navigácii podľa scrollu
+    const links = Array.from(document.querySelectorAll<HTMLElement>('.nav-link'));
+    const sections = links
+      .map((l) => (l.dataset.target ? document.querySelector(l.dataset.target) : null))
+      .filter((s): s is Element => s !== null);
+    if (sections.length) {
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = '#' + entry.target.id;
+            links.forEach(
+              (l) => (l.dataset.active = String(l.dataset.target === id))
+            );
+          });
+        },
+        { rootMargin: '-45% 0px -50% 0px' }
+      );
+      sections.forEach((s) => navObserver.observe(s));
+    }
+
+    onScroll();
+  };
+
+  document.addEventListener('astro:page-load', initHeader);
+
+  // Scroll listener naviaž len raz (document/window prežíva prechody)
+  const w = window as unknown as { __hdrScroll?: boolean };
+  if (!w.__hdrScroll) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    w.__hdrScroll = true;
+  }
+</script>
+
+<style>
+  #site-header[data-at-top='false'] {
+    background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Prepínač jazyka: biely okraj keď je hlavička úplne hore */
+  #site-header[data-at-top='true'] [data-langswitch] {
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  #site-header[data-at-top='true'] [data-langswitch]:hover {
+    border-color: var(--color-accent);
+  }
+</style>

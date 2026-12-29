@@ -1,0 +1,17 @@
+---
+/*
+  Home page — English version (/en).
+*/
+import Base from '../../layouts/Base.astro';
+import Sections from '../../components/Sections.astro';
+import { site } from '../../data/site';
+
+const lang = 'en';
+const title = `${site.name} — ${site.role.en}`;
+const description =
+  'Professional video editor, cinematographer and colorist. Commercials, music videos, documentary and weddings — from concept through production to the final grade.';
+---
+
+<Base lang={lang} title={title} description={description}>
+  <Sections lang={lang} />
+</Base>

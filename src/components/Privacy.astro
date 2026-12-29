@@ -1,0 +1,146 @@
+---
+/*
+  Obsah stránky Ochrana osobných údajov (GDPR).
+  Text je rozumný základ/šablóna — pred spustením ho daj skontrolovať
+  a doplň reálne údaje prevádzkovateľa (IČO, adresa).
+*/
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const content = {
+  sk: {
+    title: 'Ochrana osobných údajov',
+    updated: 'Účinné od: jún 2026',
+    sections: [
+      {
+        h: 'Prevádzkovateľ',
+        p: [
+          `Prevádzkovateľom je ${site.name}, kontakt: ${site.email}. Doplň reálne fakturačné/identifikačné údaje pred spustením.`,
+        ],
+      },
+      {
+        h: 'Aké údaje spracúvame',
+        p: [
+          'Ak vyplníš kontaktný formulár, spracúvame meno, e-mailovú adresu a obsah tvojej správy. Tieto údaje zadávaš dobrovoľne.',
+        ],
+      },
+      {
+        h: 'Účel a právny základ',
+        p: [
+          'Údaje z formulára spracúvame výhradne za účelom odpovede na tvoj dopyt a prípadnej následnej komunikácie. Právnym základom je náš oprávnený záujem a kroky pred uzavretím zmluvy na tvoju žiadosť.',
+        ],
+      },
+      {
+        h: 'Sprostredkovatelia',
+        p: [
+          'Doručenie správ z formulára zabezpečuje služba Web3Forms, ktorá správu prepošle na náš e-mail. Návštevnosť webu meriame nástrojom Plausible Analytics — anonymne, bez cookies a bez identifikácie konkrétnych osôb.',
+        ],
+      },
+      {
+        h: 'Cookies a vložený obsah tretích strán',
+        p: [
+          'Samotný web nepoužíva sledovacie cookies. Vkladá však video z Vimea (pozadie úvodnej sekcie), ktoré môže nastaviť cookies tretích strán. Toto video sa načíta až po tvojom súhlase cez banner — pri odmietnutí sa nenačíta.',
+          'Videá v portfóliu (Vimeo/YouTube) sa načítajú až po kliknutí, teda na základe tvojej akcie. Súhlas môžeš kedykoľvek odvolať vymazaním údajov tohto webu v prehliadači. Spracúvanie údajov týmito službami sa riadi ich vlastnými zásadami.',
+        ],
+      },
+      {
+        h: 'Doba uchovávania',
+        p: [
+          'Údaje z dopytov uchovávame len po dobu nevyhnutnú na vybavenie dopytu a súvisiacu komunikáciu, následne ich vymažeme.',
+        ],
+      },
+      {
+        h: 'Tvoje práva',
+        p: [
+          'Máš právo na prístup k svojim údajom, ich opravu alebo výmaz, obmedzenie spracúvania, namietať proti spracúvaniu a právo na prenosnosť údajov. Práva si uplatníš na e-maile vyššie.',
+          'Máš tiež právo podať sťažnosť dozornému orgánu — Úrad na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk).',
+        ],
+      },
+    ],
+  },
+  en: {
+    title: 'Privacy Policy',
+    updated: 'Effective: June 2026',
+    sections: [
+      {
+        h: 'Controller',
+        p: [
+          `The data controller is ${site.name}, contact: ${site.email}. Add real business/identification details before launch.`,
+        ],
+      },
+      {
+        h: 'What data we process',
+        p: [
+          'If you submit the contact form, we process your name, e-mail address and the content of your message. You provide this data voluntarily.',
+        ],
+      },
+      {
+        h: 'Purpose and legal basis',
+        p: [
+          'Form data is processed solely to reply to your enquiry and for any follow-up communication. The legal basis is our legitimate interest and pre-contractual steps at your request.',
+        ],
+      },
+      {
+        h: 'Processors',
+        p: [
+          'Form delivery is handled by Web3Forms, which forwards the message to our e-mail. Website traffic is measured with Plausible Analytics — anonymously, without cookies and without identifying individuals.',
+        ],
+      },
+      {
+        h: 'Cookies and third-party embedded content',
+        p: [
+          'The site itself uses no tracking cookies. It does embed video from Vimeo (the hero background), which may set third-party cookies. This video loads only after your consent via the banner — if you decline, it is not loaded.',
+          'Portfolio videos (Vimeo/YouTube) load only after you click, i.e. on your action. You can withdraw consent at any time by clearing this site’s data in your browser. Processing by these services is governed by their own policies.',
+        ],
+      },
+      {
+        h: 'Retention',
+        p: [
+          'Enquiry data is kept only for as long as necessary to handle the enquiry and related communication, then deleted.',
+        ],
+      },
+      {
+        h: 'Your rights',
+        p: [
+          'You have the right to access, rectify or erase your data, to restrict or object to processing, and to data portability. Exercise these rights via the e-mail above.',
+          'You also have the right to lodge a complaint with the supervisory authority — the Office for Personal Data Protection of the Slovak Republic (dataprotection.gov.sk).',
+        ],
+      },
+    ],
+  },
+};
+
+const c = content[lang];
+---
+
+<article class="pb-24 pt-32 md:pb-32">
+  <div class="container-x max-w-3xl">
+    <a
+      href={lang === 'sk' ? '/' : '/en'}
+      class="link-underline text-sm text-muted hover:text-text"
+    >
+      ← {lang === 'sk' ? 'Späť na úvod' : 'Back home'}
+    </a>
+
+    <h1 class="mt-8 text-4xl font-semibold md:text-5xl">{c.title}</h1>
+    <p class="mt-3 text-sm text-muted">{c.updated}</p>
+
+    <div class="mt-12 space-y-10">
+      {
+        c.sections.map((s) => (
+          <section>
+            <h2 class="font-display text-xl font-medium text-text">{s.h}</h2>
+            {s.p.map((para) => (
+              <p class="mt-3 leading-relaxed text-muted">{para}</p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</article>

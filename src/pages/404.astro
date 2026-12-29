@@ -1,0 +1,143 @@
+---
+/*
+  Stránka 404 — kreatívna, filmová.
+  Dvojjazyčná podľa URL: ak cesta začína /en, prepne sa na angličtinu
+  (vrátane cieľa tlačidla). Inak slovenčina. Glitch efekt, „REC" motív.
+*/
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="sk" title="404 — Záber sa nenašiel" description="Túto stránku sa nepodarilo nájsť.">
+  <section class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 text-center">
+    <div
+      class="pointer-events-none absolute inset-0 -z-10"
+      style="background:radial-gradient(60% 50% at 50% 40%, color-mix(in srgb, var(--color-accent) 12%, transparent) 0%, transparent 70%)"
+    >
+    </div>
+
+    <!-- REC indikátor -->
+    <div class="mb-10 inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.3em] text-muted">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75"></span>
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500"></span>
+      </span>
+      <span data-i18n="eyebrow">Scéna 404</span>
+    </div>
+
+    <h1
+      class="glitch font-display font-bold leading-none text-text"
+      style="font-size:clamp(5rem,22vw,15rem)"
+      data-text="404"
+    >
+      404
+    </h1>
+
+    <p class="mt-6 max-w-md text-lg text-muted" data-i18n="line">
+      Tento záber sa v strižni nenašiel. Možno skončil na podlahe.
+    </p>
+
+    <a
+      data-home
+      href="/"
+      class="group mt-10 inline-flex items-center gap-2.5 rounded-full bg-text px-7 py-3.5 text-sm font-medium text-bg transition-transform hover:-translate-y-0.5"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 11.5 12 4l9 7.5M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span data-i18n="home">Späť na úvod</span>
+    </a>
+
+    <a data-alt href="/en" class="mt-8 text-xs uppercase tracking-[0.2em] text-muted/70 transition-colors hover:text-text">
+      English version →
+    </a>
+  </section>
+
+  <!-- Prepnutie jazyka podľa URL (beží okamžite, aby neblikla SK na /en) -->
+  <script is:inline>
+    (function () {
+      if (!location.pathname.replace(/\/$/, '').startsWith('/en')) return;
+      var t = {
+        eyebrow: 'Scene 404',
+        line: 'This shot didn’t make the final cut. It’s on the cutting-room floor.',
+        home: 'Back home',
+      };
+      document.documentElement.lang = 'en';
+      document.title = '404 — Shot not found';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
+      var home = document.querySelector('[data-home]');
+      if (home) home.setAttribute('href', '/en');
+      var alt = document.querySelector('[data-alt]');
+      if (alt) {
+        alt.textContent = 'Slovenská verzia →';
+        alt.setAttribute('href', '/');
+      }
+
+      // Hlavička → angličtina
+      var navLabels = {
+        '#reels': 'Reels', '#work': 'Work', '#services': 'Services',
+        '#pricing': 'Pricing', '#about': 'About', '#contact': 'Contact',
+      };
+      document.querySelectorAll('[data-logo]').forEach(function (el) {
+        el.setAttribute('href', '/en');
+      });
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        var a = el.getAttribute('data-nav');
+        el.setAttribute('href', '/en' + a);
+        var lbl = el.querySelector('[data-nav-label]');
+        if (lbl && navLabels[a]) lbl.textContent = navLabels[a];
+      });
+      document.querySelectorAll('[data-langswitch]').forEach(function (el) {
+        el.textContent = 'SK';
+        el.setAttribute('href', '/');
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  .glitch {
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glitch::before {
+    color: var(--color-accent);
+    transform: translate(-2px, 0);
+    mix-blend-mode: screen;
+    animation: glitch-a 3.4s infinite steps(1);
+  }
+  .glitch::after {
+    color: #ff4d4d;
+    transform: translate(2px, 0);
+    mix-blend-mode: screen;
+    animation: glitch-b 2.8s infinite steps(1);
+  }
+  @keyframes glitch-a {
+    0%, 92%, 100% { clip-path: inset(0 0 100% 0); }
+    93% { clip-path: inset(10% 0 60% 0); transform: translate(-4px, 0); }
+    95% { clip-path: inset(60% 0 20% 0); transform: translate(3px, 0); }
+    97% { clip-path: inset(30% 0 45% 0); transform: translate(-2px, 0); }
+  }
+  @keyframes glitch-b {
+    0%, 90%, 100% { clip-path: inset(0 0 100% 0); }
+    91% { clip-path: inset(50% 0 30% 0); transform: translate(4px, 0); }
+    94% { clip-path: inset(20% 0 65% 0); transform: translate(-3px, 0); }
+    96% { clip-path: inset(70% 0 10% 0); transform: translate(2px, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glitch::before,
+    .glitch::after {
+      animation: none;
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+</style>

@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+
+/* Weight-only varianty (bez nepoužitej optickej osi) — menší objem.
+   Subset latin/latin-ext rieši prehliadač automaticky cez unicode-range. */
+@import '@fontsource-variable/sora/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/*
+  ──────────────────────────────────────────────────────────────
+  DIZAJNOVÝ SYSTÉM — tmavá kinematická paleta
+  Všetky farby, fonty a poloměry sú definované tu ako tokeny.
+  Chceš zmeniť akcentnú farbu celého webu? Zmeň `--color-accent`.
+  ──────────────────────────────────────────────────────────────
+*/
+@theme {
+  /* Farby */
+  --color-bg: #0a0a0b;
+  --color-bg-soft: #121214;
+  --color-surface: #17171a;
+  --color-border: #26262b;
+  --color-text: #f4f4f3;
+  --color-muted: #9b9ba3;
+  --color-accent: #c9a86a; /* teplé zlaté — meň podľa potreby */
+  --color-accent-soft: #d8bd8a;
+
+  /* Typografia */
+  --font-display: 'Sora Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+
+  /* Šírka obsahu */
+  --spacing-gutter: 1.5rem;
+}
+
+/* ───────────────────────── Základ ───────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Všetky klikateľné prvky majú pointer kurzor */
+button:not(:disabled),
+summary,
+[role='button'] {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #0a0a0b;
+}
+
+/* Prístupnosť — výrazné orámovanie pri ovládaní klávesnicou */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Jemný kinematický filmový šum cez celý web */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Tmavý scrollbar ladiaci s témou */
+* {
+  scrollbar-color: var(--color-border) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a42;
+}
+
+/* Indikátor postupu scrollovania (tenký pásik pod hlavičkou) */
+#scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
+  transition: transform 0.1s linear;
+}
+
+/* Zvýraznenie aktívneho odkazu v navigácii */
+.nav-link[data-active='true'] {
+  color: var(--color-text);
+}
+.nav-link[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Tlačidlo „späť hore" */
+#to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, border-color 0.3s, color 0.3s;
+}
+#to-top[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* ───────────────────────── Utility ───────────────────────── */
+.container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Tenký akcentný "eyebrow" nadpis nad sekciami */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* ───────────── Odhalenie pri scrollovaní (reveal) ───────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Celoplošné video na pozadí (hero) — pokryje plochu so zachovaním 16:9 */
+.bg-video-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw; /* 16:9 podľa šírky */
+  min-width: 177.78vh; /* 16:9 podľa výšky */
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 0;
+}
+
+/* Plynulé podčiarknutie odkazov */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}

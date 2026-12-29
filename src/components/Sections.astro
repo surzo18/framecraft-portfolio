@@ -1,0 +1,45 @@
+---
+/*
+  Kompozícia hlavnej stránky — poskladá všetky sekcie.
+  Používajú ju obe jazykové verzie (SK aj EN), aby sa štruktúra
+  nemusela duplikovať. Mení sa len `lang`.
+
+  Poradie je zámerné: po hero ide hneď social proof (reels + dosah),
+  potom práce, čo ponúkam, ako pracujem, referencie, o mne a kontakt.
+*/
+import Hero from './Hero.astro';
+import Reels from './Reels.astro';
+import Portfolio from './Portfolio.astro';
+import Services from './Services.astro';
+import Process from './Process.astro';
+import Pricing from './Pricing.astro';
+import Testimonials from './Testimonials.astro';
+import Faq from './Faq.astro';
+import About from './About.astro';
+import Equipment from './Equipment.astro';
+import Contact from './Contact.astro';
+import Lightbox from './Lightbox.astro';
+import VideoSchema from './VideoSchema.astro';
+import LocalBusinessSchema from './LocalBusinessSchema.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<Hero lang={lang} />
+<Reels lang={lang} />
+<Portfolio lang={lang} />
+<Services lang={lang} />
+<Process lang={lang} />
+<Pricing lang={lang} />
+<Testimonials lang={lang} />
+<Faq lang={lang} />
+<About lang={lang} />
+<Equipment lang={lang} />
+<Contact lang={lang} />
+<Lightbox />
+<VideoSchema lang={lang} />
+<LocalBusinessSchema lang={lang} />

@@ -1,0 +1,17 @@
+---
+/*
+  Ochrana osobných údajov — slovenská verzia.
+*/
+import Base from '../layouts/Base.astro';
+import Privacy from '../components/Privacy.astro';
+
+const lang = 'sk';
+---
+
+<Base
+  lang={lang}
+  title="Ochrana osobných údajov — Alex Vale"
+  description="Informácie o spracúvaní osobných údajov na tomto webe."
+>
+  <Privacy lang={lang} />
+</Base>

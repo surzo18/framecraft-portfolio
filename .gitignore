@@ -1,0 +1,24 @@
+# Závislosti
+node_modules/
+
+# Build výstup
+dist/
+.astro/
+
+# Prostredie
+.env
+.env.production
+.env.*.local
+
+# Logy
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+*.log
+
+pages-output/
+

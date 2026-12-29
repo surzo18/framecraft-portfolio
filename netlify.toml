@@ -1,0 +1,25 @@
+# Konfigurácia pre nasadenie na Netlify
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Bezpečnostné hlavičky pre celý web
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Dlhá cache pre nemenné assety (obrázky, fonty, build výstup)
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

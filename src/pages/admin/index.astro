@@ -1,0 +1,22 @@
+---
+/*
+  Admin panel — Decap CMS (vizuálny editor obsahu).
+  Je to Astro route, takže `/admin` funguje v dev aj v produkcii.
+  Konfigurácia je v `public/admin/config.yml` a načítava sa cez
+  explicitný odkaz nižšie (spoľahlivé bez ohľadu na lomku v URL).
+*/
+---
+
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Správa obsahu — Alex Vale</title>
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script is:inline src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+  </body>
+</html>

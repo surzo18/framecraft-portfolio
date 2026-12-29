@@ -1,0 +1,33 @@
+{
+  "domain": "https://example.com",
+  "name": "Alex Vale",
+  "role": {
+    "sk": "Videostrihač · Kameraman · Editor",
+    "en": "Video Editor · Cinematographer · Colorist"
+  },
+  "email": "studio@example.com",
+  "availability": {
+    "enabled": true,
+    "text": {
+      "sk": "Ukážkové portfólio · fiktívny profil",
+      "en": "Demo portfolio · fictional profile"
+    }
+  },
+  "contactFormKey": "",
+  "phone": "",
+  "location": "Bratislava, Slovensko",
+  "address": {
+    "locality": "Bratislava",
+    "country": "SK"
+  },
+  "priceRange": "€€",
+  "whatsapp": "",
+  "showreelUrl": "https://vimeo.com/76979871",
+  "analyticsDomain": "",
+  "socials": {
+    "instagram": "",
+    "vimeo": "",
+    "youtube": "",
+    "linkedin": ""
+  }
+}

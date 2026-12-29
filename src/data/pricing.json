@@ -1,0 +1,105 @@
+{
+  "items": [
+    {
+      "name": {
+        "sk": "Reel",
+        "en": "Reel"
+      },
+      "price": "290 €",
+      "budget": "<500",
+      "highlighted": false,
+      "desc": {
+        "sk": "Jedno krátke vertikálne video pripravené na sociálne siete.",
+        "en": "One short vertical video ready for social."
+      },
+      "features": [
+        {
+          "sk": "Strih do 60 sekúnd",
+          "en": "Edit up to 60 seconds"
+        },
+        {
+          "sk": "Titulky a grafika",
+          "en": "Captions & graphics"
+        },
+        {
+          "sk": "Farebné korekcie",
+          "en": "Colour correction"
+        },
+        {
+          "sk": "1 kolo úprav",
+          "en": "1 round of revisions"
+        }
+      ]
+    },
+    {
+      "name": {
+        "sk": "Štandard",
+        "en": "Standard"
+      },
+      "price": "690 €",
+      "budget": "500-1500",
+      "highlighted": true,
+      "desc": {
+        "sk": "Kompletné video pre značku — od strihu po grading.",
+        "en": "A complete brand video — from edit to grade."
+      },
+      "features": [
+        {
+          "sk": "Video do 3 minút",
+          "en": "Video up to 3 minutes"
+        },
+        {
+          "sk": "Strih, grading, zvuk",
+          "en": "Editing, grading, sound"
+        },
+        {
+          "sk": "Motion grafika a titulky",
+          "en": "Motion graphics & titles"
+        },
+        {
+          "sk": "Exporty pre web aj siete",
+          "en": "Exports for web & social"
+        },
+        {
+          "sk": "2 kolá úprav",
+          "en": "2 rounds of revisions"
+        }
+      ]
+    },
+    {
+      "name": {
+        "sk": "Premium",
+        "en": "Premium"
+      },
+      "price": "1 490 €",
+      "budget": "1500-5000",
+      "highlighted": false,
+      "desc": {
+        "sk": "Réžia a nakrúcanie na kľúč vrátane postprodukcie.",
+        "en": "Turnkey directing and production with full post."
+      },
+      "features": [
+        {
+          "sk": "Réžia a nakrúcací deň",
+          "en": "Directing & shoot day"
+        },
+        {
+          "sk": "Kamera a svetlá",
+          "en": "Camera & lighting"
+        },
+        {
+          "sk": "Kompletná postprodukcia",
+          "en": "Full post-production"
+        },
+        {
+          "sk": "Verzie pre viac platforiem",
+          "en": "Multi-platform versions"
+        },
+        {
+          "sk": "3 kolá úprav",
+          "en": "3 rounds of revisions"
+        }
+      ]
+    }
+  ]
+}

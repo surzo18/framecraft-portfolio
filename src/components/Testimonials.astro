@@ -1,0 +1,67 @@
+---
+/*
+  Sekcia Referencie — citáty klientov (sociálny dôkaz).
+  Karty s hodnotením, výrazným citátom a avatarom (iniciálky).
+*/
+import { testimonials } from '../data/testimonials';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((w) => w && w !== '&')
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('');
+---
+
+<section id="testimonials" class="scroll-mt-24 border-t border-border py-24 md:py-32">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="eyebrow">{t('testimonials.eyebrow')}</p>
+      <h2 class="mt-4 text-4xl font-semibold md:text-5xl">{t('testimonials.title')}</h2>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {
+        testimonials.map((item) => (
+          <figure class="group relative flex flex-col rounded-2xl border border-border bg-bg-soft/40 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30">
+            {/* Veľká dekoračná úvodzovka */}
+            <span class="pointer-events-none absolute right-7 top-4 font-display text-7xl leading-none text-accent/10 transition-colors group-hover:text-accent/20">
+              &rdquo;
+            </span>
+
+            {/* Hodnotenie */}
+            <div class="flex gap-1 text-accent" aria-label="5 z 5">
+              {Array.from({ length: 5 }).map(() => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 7.1-1.01z" />
+                </svg>
+              ))}
+            </div>
+
+            <blockquote class="relative mt-5 flex-1 text-lg leading-relaxed text-text">
+              {item.quote[lang]}
+            </blockquote>
+
+            <figcaption class="mt-7 flex items-center gap-3 border-t border-border pt-5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
+                {initials(item.author)}
+              </span>
+              <div>
+                <p class="font-medium text-text">{item.author}</p>
+                <p class="text-sm text-muted">{item.role[lang]}</p>
+              </div>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

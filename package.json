@@ -1,0 +1,22 @@
+{
+  "name": "framecraft-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Profesionálne portfólio pre videostrihača / kameramana — Astro + Decap CMS",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/sora": "^5.1.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.1.1",
+    "tailwindcss": "^4.0.0"
+  }
+}
